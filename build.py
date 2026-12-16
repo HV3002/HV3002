@@ -22,7 +22,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
-GH_USER = "HarshaVardhan3002"
+GH_USER = "HV3002"
 HF_USER = "Harsha001"
 W = 1280
 
@@ -72,7 +72,7 @@ PROJECTS = [
      ["Puts AI models through agentic workflows", "in a near-deployment environment."], "Python"),
     ("HCR-EV", "HCR-EV", "EDGE AI",
      ["Real-time EV powertrain optimization with", "sensor fusion and causal reasoning."], "Python"),
-    ("NAMMA OFFICE", "https://harshavardhan3002.github.io/namma-office-downloads/", "PRODUCTIVITY SUITE",
+    ("NAMMA OFFICE", "https://hv3002.github.io/namma-office-downloads/", "PRODUCTIVITY SUITE",
      ["Spreadsheet, writer and PDF apps", "with Kannada typing."], "Rust"),
     ("ROCMFPX", "ROCmFPX", "GPU KERNELS",
      ["llama.cpp fork with low-bit weight types", "for AMD GPUs (Vulkan and HIP)."], "C++"),
@@ -82,7 +82,7 @@ CARD_ALT = {"Nimbus_revanced": "Nimbus: desktop AI assistant, written in Rust",
             "zunzun": "zunzun: inference engine for huge models on everyday machines, written in C",
             "nimbus": "Nimbus HUD: screen agent for Windows and Mac", "Daimon": "Daimon: AI chat app for your phone",
             "SCIONfit": "SCIONfit: testbed for AI models in agentic workflows", "HCR-EV": "HCR-EV: edge AI for EV powertrains",
-            "https://harshavardhan3002.github.io/namma-office-downloads/": "Namma Office: office suite for desktop",
+            "https://hv3002.github.io/namma-office-downloads/": "Namma Office: office suite for desktop",
             "ROCmFPX": "ROCmFPX: GPU kernels for AMD"}
 
 # language, logo, where it shows up

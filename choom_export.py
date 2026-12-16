@@ -10,7 +10,7 @@ import subprocess
 import sys
 from datetime import date, timedelta
 
-REPO = "HarshaVardhan3002/HarshaVardhan3002"
+REPO = "HV3002/HV3002"
 HOMES = [os.path.expanduser("~/.claude")] + sorted(glob.glob(os.path.join(os.environ.get("APPDATA", ""), "orca", "claude-profiles", "*", "home")))
 GH = os.environ.get("GH_EXE", "gh")
 
