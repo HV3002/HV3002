@@ -10,8 +10,8 @@
 <!-- cards -->
 <a href="https://github.com/HV3002/ROCmFPX"><img src="assets/card-01.svg" width="49%" alt="ROCmFPX: GPU kernels for AMD"></a>
 <a href="https://github.com/HV3002/zunzun"><img src="assets/card-02.svg" width="49%" alt="zunzun: inference engine for huge models on everyday machines, written in C"></a>
-<a href="https://github.com/HV3002/Nimbus_revanced"><img src="assets/card-03.svg" width="49%" alt="Nimbus: desktop AI assistant, written in Rust"></a>
-<a href="https://github.com/HV3002/nimbus"><img src="assets/card-04.svg" width="49%" alt="Nimbus HUD: screen agent for Windows and Mac"></a>
+<a href="https://github.com/HV3002/nimbus"><img src="assets/card-03.svg" width="49%" alt="Nimbus HUD: screen agent for Windows and Mac"></a>
+<a href="https://github.com/HV3002/Nimbus_revanced"><img src="assets/card-04.svg" width="49%" alt="Nimbus: desktop AI assistant, written in Rust"></a>
 <a href="https://github.com/HV3002/Daimon"><img src="assets/card-05.svg" width="49%" alt="Daimon: AI chat app for your phone"></a>
 <a href="https://github.com/HV3002/SCIONfit"><img src="assets/card-06.svg" width="49%" alt="SCIONfit: testbed for AI models in agentic workflows"></a>
 <a href="https://github.com/HV3002/HCR-EV"><img src="assets/card-07.svg" width="49%" alt="HCR-EV: edge AI for EV powertrains"></a>
