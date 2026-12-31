@@ -534,14 +534,14 @@ def skills(w=W):
 # ---------------------------------------------------------------- live panels
 
 
-def hf_panel(ranked, stamp, w=W, n_top=8):
+def hf_panel(ranked, stamp, w=W, n_top=8, gone=0):
     """Top models by all-time downloads and how the downloads split between them. The total lives in the hero only."""
     inset = 10
-    total = sum(n for _, n in ranked) or 1
+    total = sum(n for _, n in ranked) + gone or 1
     top, rest = ranked[:n_top], ranked[n_top:]
     rows = [(name, n, ACCENTS[k % len(ACCENTS)]) for k, (name, n) in enumerate(top)]
     if rest:
-        rows.append((f"All other {len(rest)} models", sum(n for _, n in rest), MID))
+        rows.append((f"All other {len(rest)} models" + (" + removed ones" if gone else ""), sum(n for _, n in rest) + gone, MID))
     sw = w - 2 * inset
     sh = 236 + len(rows) * 42 + 40
     o = [header(sw, "OPEN MODELS  //  TOP MODELS BY DOWNLOADS", f"HUGGINGFACE.CO/{HF_USER.upper()}")]
@@ -739,7 +739,34 @@ def fetch():
     models = get(f"https://huggingface.co/api/models?author={HF_USER}&limit=1000&expand[]=downloadsAllTime")
     return {"repos": [{k: r[k] for k in ("name", "fork", "stargazers_count", "pushed_at")} for r in repos],
             "langs": langs, "contrib": contrib,
-            "models": [{"id": m["id"], "downloadsAllTime": m.get("downloadsAllTime", 0)} for m in models]}
+            "models": [{"id": m["id"], "_id": m.get("_id", m["id"]), "downloadsAllTime": m.get("downloadsAllTime", 0)} for m in models]}
+
+
+LEDGER = "hf-ledger.json"
+
+
+def update_ledger(models, today):
+    """Keep every repo's downloads for good. Hugging Face drops a repo's downloads from its numbers when the repo is
+    deleted, so the profile keeps its own record: one entry per repo (by Hugging Face id, so a rename keeps its
+    count), never removed. If a counter ever goes down, the old count moves into `carry` and is kept too.
+    Returns the record and the all-time total (live repos plus deleted ones)."""
+    doc = json.load(open(LEDGER, encoding="utf-8")) if os.path.exists(LEDGER) else {"models": {}}
+    led = doc["models"]
+    seen = set()
+    for m in models:
+        key, n = m.get("_id", m["id"]), m["downloadsAllTime"] or 0
+        seen.add(key)
+        e = led.setdefault(key, {"name": "", "last": 0, "carry": 0, "live": True})
+        if n < e["last"]:
+            e["carry"] += e["last"]
+        e.update(name=m["id"].split("/")[1], last=n, live=True)
+        e.pop("gone_since", None)
+    for key, e in led.items():
+        if key not in seen and e.get("live"):
+            e["live"], e["gone_since"] = False, today
+    with open(LEDGER, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+    return led, sum(e["carry"] + e["last"] for e in led.values())
 
 
 def main():
@@ -753,7 +780,7 @@ def main():
     repos, models = data["repos"], data["models"]
     own = [r for r in repos if not r["fork"]]
     stars = {r["name"]: r["stargazers_count"] for r in repos}
-    hf_dl = sum(m["downloadsAllTime"] for m in models)
+    ledger, hf_dl = update_ledger(models, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     last = max((r for r in own if r["name"] != GH_USER), key=lambda r: r["pushed_at"])
     last_date = datetime.fromisoformat(last["pushed_at"].replace("Z", "+00:00")).strftime("%d %b %Y")
     d = {"n_models": len(models), "dl": hf_dl, "contrib": data["contrib"], "last_repo": last["name"], "last_date": last_date,
@@ -769,8 +796,9 @@ def main():
         save(f"assets/card-{i:02d}.svg", card(i, name, tag, desc, lang, stars.get(repo, 0), repo))
     readme_cards(ranked)
     save("assets/skills.svg", skills())
-    ranked_models = sorted(((m["id"].split("/")[1], m["downloadsAllTime"]) for m in models), key=lambda m: -m[1])
-    save("assets/hugging-face.svg", hf_panel(ranked_models, stamp))
+    ranked_models = sorted(((e["name"], e["carry"] + e["last"]) for e in ledger.values() if e["live"]), key=lambda m: -m[1])
+    gone = hf_dl - sum(n for _, n in ranked_models)
+    save("assets/hugging-face.svg", hf_panel(ranked_models, stamp, gone=gone))
     top = sorted(data["langs"].items(), key=lambda kv: -kv[1])[:5]
     save("assets/stats-github.svg", gh_panel(len(own), data["contrib"], top, f"{last_date}  ·  {last['name']}"))
     if os.path.exists("choom.json"):
