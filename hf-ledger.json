@@ -305,7 +305,13 @@
    "carry": 0,
    "last": 0,
    "live": true,
-   "name": "MiniCPM-o-5_5-ROCmFPX"
+   "name": "MiniCPM-o-5_5-ROCmFPX-Unified-GGUF"
+  },
+  "6b365a330197c71234c4fe86": {
+   "carry": 0,
+   "last": 0,
+   "live": true,
+   "name": "TinyASR-ROCmFPX-Godspeed"
   },
   "removed:MOSS-Image-SFT-ROCmFPX": {
    "carry": 0,
