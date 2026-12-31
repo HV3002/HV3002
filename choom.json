@@ -1,11 +1,11 @@
 {
  "since": "2026-07-23",
- "updated": "2026-12-25",
- "days_active": 135,
- "sessions": 155,
- "messages": 453005,
- "tool_calls": 94685,
- "tokens": 24406700759,
+ "updated": "2026-12-29",
+ "days_active": 139,
+ "sessions": 158,
+ "messages": 470729,
+ "tool_calls": 96809,
+ "tokens": 24867329068,
  "peak_hour": 0,
  "daily": [
   7,
@@ -163,6 +163,10 @@
   3044,
   1712,
   349,
-  462
+  462,
+  2810,
+  5996,
+  3264,
+  5654
  ]
 }
